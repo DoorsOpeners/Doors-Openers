@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171d20">
+<title>Door Openers — Official Portal</title>
+<style>
+:root{--bg:#e8ebe8;--paper:#f6f7f4;--ink:#20292b;--muted:#687477;--line:#cbd2ce;--dark:#171e21;--green:#9eafa3}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Arial,Helvetica,sans-serif}
+.top{height:32px;background:#101618;color:#aeb9b3;padding:0 6%;display:flex;align-items:center;justify-content:space-between;font-size:9px;letter-spacing:1.5px;text-transform:uppercase}
+header{background:var(--paper);border-bottom:1px solid var(--line);padding:22px 6% 0}
+.brandrow{display:flex;align-items:center;justify-content:space-between;padding-bottom:20px;gap:15px}
+.brand{display:flex;align-items:center;gap:13px}.symbol{height:43px;width:43px;border:2px solid #293438;display:grid;place-items:center;font-size:21px;font-weight:bold;position:relative}.symbol:after{content:"";position:absolute;width:9px;height:9px;border:1px solid #293438;background:var(--paper);right:-5px;bottom:-5px}
+.brandname{font-weight:700;letter-spacing:2.5px;font-size:17px}.subtitle{font-size:9px;letter-spacing:1.5px;color:var(--muted);margin-top:2px}
+.status{font-size:9px;letter-spacing:1.2px;color:#52675a;border:1px solid #c4cec6;padding:7px 10px;text-transform:uppercase}
+nav{border-top:1px solid var(--line);padding:12px 0;display:flex;gap:24px;flex-wrap:wrap}nav span{font-size:9px;letter-spacing:1.2px;color:#647075}
+main{max-width:1120px;margin:auto;padding:38px 24px 65px}
+.hero{min-height:340px;background:var(--dark);color:#edf1ed;display:grid;grid-template-columns:1.1fr .9fr}
+.copy{padding:48px 45px;display:flex;flex-direction:column;justify-content:center}.eyebrow{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);font-weight:bold}.copy .eyebrow{color:#aebbb3}
+h1{font-size:clamp(38px,5vw,59px);line-height:1.03;letter-spacing:-2px;font-weight:500;margin:17px 0}.copy p{max-width:490px;color:#c0c9c3;margin:0;font-size:14px}
+.art{position:relative;display:grid;place-items:center;overflow:hidden;background:linear-gradient(90deg,#222d30,#35403e 55%,#20292b)}
+.art:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 70px,rgba(220,230,220,.035) 71px 72px)}
+.door{height:76%;width:48%;border:8px solid #87938a;outline:1px solid #c1c9c1;box-shadow:0 15px 55px #0b1011;position:relative;background:linear-gradient(90deg,#121a1c,#293436 55%,#101719);transform:perspective(500px) rotateY(-8deg)}
+.door:before{content:"";position:absolute;inset:11px;border:1px solid #8d9b91}.door:after{content:"";position:absolute;right:10px;top:50%;height:7px;width:7px;border-radius:50%;background:#d0d5c8}
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0 34px}.info{background:var(--paper);border:1px solid var(--line);padding:21px 23px}.info h2{font-size:12px;letter-spacing:1.4px;margin:5px 0 8px;text-transform:uppercase}.info p{font-size:12px;color:var(--muted);margin:0}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;margin:34px 0 13px}.sectionhead h2{font-size:15px;letter-spacing:1.4px;margin:4px 0 0}
+.buttons{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+button{font:inherit;cursor:pointer}.navcard{min-height:118px;text-align:left;background:var(--paper);border:1px solid var(--line);padding:18px;display:flex;flex-direction:column;justify-content:space-between;color:var(--ink);transition:.18s}
+.navcard:hover{border-color:#66796d;background:#f0f3ef;transform:translateY(-2px)}
+.navcard .num{font-size:9px;letter-spacing:1.5px;color:var(--muted)}.navcard strong{font-size:13px;letter-spacing:1.3px}.arrow{align-self:flex-end;color:#65766b;font-size:17px;line-height:1}
+.notice{margin-top:18px;background:#edf0ec;border-left:3px solid #7b8d80;padding:13px 17px;font-size:11px;color:#5e6968}
+footer{background:#151c1f;color:#aeb8b3;padding:23px 6%;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:9px;letter-spacing:1px;text-transform:uppercase}
+#message{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#172024;color:#f0f3ef;padding:12px 18px;border:1px solid #64746a;font-size:11px;letter-spacing:.4px;transition:.2s;max-width:90%;text-align:center}
+#message.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.copy{padding:36px 25px}.art{min-height:210px}.buttons{grid-template-columns:1fr 1fr}.intro{grid-template-columns:1fr}main{padding:24px 15px 45px}.status{display:none}}
+@media(max-width:390px){.buttons{grid-template-columns:1fr}.navcard{min-height:88px}.top{font-size:8px}}
+</style>
+</head>
+<body>
+<div class="top"><span>Independent Exploration Association</span><span>Doorways · Public Information Portal</span></div>
+<header>
+ <div class="brandrow">
+  <div class="brand"><div class="symbol">D<span style="font-size:10px">O</span></div><div><div class="brandname">DOOR OPENERS</div><div class="subtitle">EXPLORATION &amp; DOCUMENTATION ASSOCIATION</div></div></div>
+  <div class="status">● Public portal online</div>
+ </div>
+ <nav><span>OFFICIAL INFORMATION</span><span>EST. 2020</span><span>DOORWAYS REGISTRY</span></nav>
+</header>
+<main>
+ <section class="hero">
+  <div class="copy">
+   <div class="eyebrow">Door Openers Association · Established 2020</div>
+   <h1>Beyond the<br>known world.</h1>
+   <p>Doorways is a reality beyond the world we know. The Door Openers Association was founded following its discovery, bringing together individuals from Doorways and beyond to explore, document, and understand what lies past its thresholds.</p>
+  </div>
+  <div class="art" aria-label="Abstract doorway illustration"><div class="door"></div></div>
+ </section>
+ <section class="intro">
+  <article class="info"><div class="eyebrow">01 / The world</div><h2>What is Doorways?</h2><p>A place beyond ordinary reality, reached through unusual passages. Its environments, routes, and inhabitants are the subject of ongoing exploration and documentation.</p></article>
+  <article class="info"><div class="eyebrow">02 / The association</div><h2>Who are the Door Openers?</h2><p>Founded in 2020 after Doorways was discovered, the association brings together members from within Doorways and people originating outside it.</p></article>
+ </section>
+ <div class="sectionhead"><div><div class="eyebrow">Public access</div><h2>EXPLORE THE REGISTRY</h2></div><div class="eyebrow">Select a section →</div></div>
+ <section class="buttons" aria-label="Main sections">
+  <button class="navcard" onclick="notice('DOORWAYS')"><span class="num">SECTION 01</span><strong>DOORWAYS</strong><span class="arrow">↗</span></button>
+  <button class="navcard" onclick="notice('DOOR OPENERS')"><span class="num">SECTION 02</span><strong>DOOR OPENERS</strong><span class="arrow">↗</span></button>
+  <button class="navcard" onclick="notice('LEVELS')"><span class="num">SECTION 03</span><strong>LEVELS</strong><span class="arrow">↗</span></button>
+  <button class="navcard" onclick="notice('AVALIATIONS')"><span class="num">SECTION 04</span><strong>AVALIATIONS</strong><span class="arrow">↗</span></button>
+ </section>
+ <div class="notice">This portal provides general public information. Detailed records and section access are being prepared by the association.</div>
+</main>
+<footer><span>© 2020–2026 Door Openers Association</span><span>Doorways · Public Information Portal</span><span>DO / 001</span></footer>
+<div id="message" role="status" aria-live="polite"></div>
+<script>
+let msgTimer;
+function notice(section){
+ const box=document.getElementById('message');
+ box.textContent=section+' — SECTION UNDER DEVELOPMENT';
+ box.classList.add('show');
+ clearTimeout(msgTimer);
+ msgTimer=setTimeout(()=>box.classList.remove('show'),2300);
+}
+</script>
+</body>
+</html>
